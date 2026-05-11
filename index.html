@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMULADORES DE FÍSICA - DINÁMICA 2026</title>
+    <meta name="description"
+        content="Simuladores interactivos de dinámica para explorar fuerzas, equilibrio, rozamiento y leyes de Newton. Reconstrucción moderna de herramientas originales de 2005.">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">DINÁMICA <span class="accent">2026</span></span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="#plano-inclinado" class="nav-link">Plano Inclinado</a></li>
+                <li><a href="#resorte-vertical" class="nav-link">Resorte Vertical</a></li>
+                <li><a href="#pendulo-simple" class="nav-link">Péndulo Simple</a></li>
+                <li><a href="#poleas" class="nav-link">Poleas</a></li>
+                <li><a href="#acerca" class="nav-link">Acerca de</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="app">
+        <!-- Sección: Inicio -->
+        <section id="inicio" class="app-section">
+            <div class="hero-section">
+                <h1>Simuladores de Física - Dinámica 2026</h1>
+                <p class="subtitle">Simuladores interactivos para explorar fuerzas, equilibrio, rozamiento y leyes de Newton.</p>
+                <p class="origin-note">Versión original: Excel, 2005.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card simulator-card" onclick="location.hash='#plano-inclinado'">
+                    <div class="card-status status-available">Disponible</div>
+                    <div class="card-icon plano-icon"></div>
+                    <h3>Plano Inclinado</h3>
+                    <p>Análisis de fuerzas, rozamiento y equilibrio en superficies inclinadas.</p>
+                    <span class="card-action">Abrir simulador →</span>
+                </div>
+
+                <div class="card simulator-card" onclick="location.hash='#resorte-vertical'">
+                    <div class="card-status status-available">Disponible</div>
+                    <div class="card-icon resorte-icon"></div>
+                    <h3>Resorte Vertical</h3>
+                    <p>Sistema masa-resorte vertical con oscilación armónica, período, frecuencia y energías.</p>
+                    <span class="card-action">Abrir simulador →</span>
+                </div>
+
+                <div class="card simulator-card" onclick="location.hash='#pendulo-simple'">
+                    <div class="card-status status-available">Disponible</div>
+                    <div class="card-icon pendulo-icon"></div>
+                    <h3>Péndulo Simple</h3>
+                    <p>Movimiento oscilatorio de un péndulo, período, frecuencia, energía potencial y cinética.</p>
+                    <span class="card-action">Abrir simulador →</span>
+                </div>
+
+                <div class="card simulator-card próximamente">
+                    <div class="card-status status-soon">Próximamente</div>
+                    <div class="card-icon poleas-icon"></div>
+                    <h3>Poleas</h3>
+                    <p>Sistemas de poleas simples y compuestas para reducir fuerzas.</p>
+                    <span class="card-action">Muy pronto...</span>
+                </div>
+            </div>
+
+            <div class="info-banner">
+                <p>“Esta app permite modificar parámetros físicos y observar en tiempo real cómo cambian las ecuaciones,
+                    los diagramas y los resultados. Está pensada para aprender explorando.”</p>
+            </div>
+        </section>
+
+        <!-- Sección: Plano Inclinado -->
+        <section id="plano-inclinado" class="app-section hidden">
+            <div class="section-header">
+                <h2>Simulador de Plano Inclinado</h2>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="resetPlano()">Reiniciar valores</button>
+                    <button class="btn btn-primary" onclick="exportPlanoCSV()">Exportar CSV</button>
+                </div>
+            </div>
+
+            <div class="simulator-layout">
+                <!-- Controles Izquierda -->
+                <aside class="controls-panel card">
+                    <h3>Variables de Entrada</h3>
+                    
+                    <!-- Peso P -->
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label for="plano-p">Peso del cuerpo (P)</label>
+                            <span class="unit">N</span>
+                        </div>
+                        <div class="input-row enhanced-input-row">
+                            <div class="stepper-controls">
+                                <button type="button" class="step-btn step-up" data-target="plano-p">▲</button>
+                                <button type="button" class="step-btn step-down" data-target="plano-p">▼</button>
+                            </div>
+                            <input type="range" id="plano-p-slider" min="10" max="1000" step="10" value="100">
+                            <input type="number" id="plano-p-num" value="100" step="10">
+                        </div>
+                    </div>
+
+                    <!-- Ángulo theta -->
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label for="plano-theta">Ángulo del plano (θ)</label>
+                            <span class="unit">°</span>
+                        </div>
+                        <div class="input-row enhanced-input-row">
+                            <div class="stepper-controls">
+                                <button type="button" class="step-btn step-up" data-target="plano-theta">▲</button>
+                                <button type="button" class="step-btn step-down" data-target="plano-theta">▼</button>
+                            </div>
+                            <input type="range" id="plano-theta-slider" min="0" max="80" step="1" value="30">
+                            <input type="number" id="plano-theta-num" value="30" step="1">
+                        </div>
+                    </div>
+
+                    <!-- Coeficiente mu -->
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label for="plano-mu">Coef. de rozamiento (μ)</label>
+                            <span class="unit"></span>
+                        </div>
+                        <div class="input-row enhanced-input-row">
+                            <div class="stepper-controls">
+                                <button type="button" class="step-btn step-up" data-target="plano-mu">▲</button>
+                                <button type="button" class="step-btn step-down" data-target="plano-mu">▼</button>
+                            </div>
+                            <input type="range" id="plano-mu-slider" min="0" max="1.5" step="0.01" value="0.30">
+                            <input type="number" id="plano-mu-num" value="0.30" step="0.01">
+                        </div>
+                    </div>
+
+                    <!-- Gravedad g -->
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label for="plano-g-select">Gravedad (g)</label>
+                            <span class="unit">m/s²</span>
+                        </div>
+                        <select id="plano-g-select" class="speed-selector" style="width: 100%; margin-bottom: 0.5rem;">
+                            <option value="9.81" selected>Tierra (9.81)</option>
+                            <option value="1.62">Luna (1.62)</option>
+                            <option value="3.71">Marte (3.71)</option>
+                            <option value="custom">Personalizada...</option>
+                        </select>
+                        <div id="plano-g-custom-container" class="hidden">
+                            <input type="number" id="plano-g-num" value="9.81" step="0.01" min="0.1" style="width: 100%;">
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+                    
+                    <div class="info-note" style="font-size: 0.8rem; color: var(--text-secondary);">
+                        <p>Ajustá los parámetros para ver el Diagrama de Cuerpo Libre en tiempo real.</p>
+                    </div>
+                </aside>
+
+                <!-- Área Central/Derecha -->
+                <div class="visualization-panel">
+                    <!-- Diagrama de Cuerpo Libre -->
+                    <div class="card diagram-card">
+                        <div class="diagram-header">
+                            <h3>Diagrama de Cuerpo Libre</h3>
+                            <span id="plano-estado-badge" class="badge">Equilibrio</span>
+                        </div>
+                        <div class="diagram-container" id="plano-diagram-wrapper">
+                            <svg id="plano-svg" width="100%" height="100%" viewBox="0 0 600 400">
+                                <!-- El contenido se generará en app.js -->
+                            </svg>
+                            <div class="watermark">Dr. Eduardo R. Henquín</div>
+                        </div>
+                        <div class="diagram-legend">
+                            <span class="legend-item"><span class="dot" style="background: #ff1744;"></span> P: Peso</span>
+                            <span class="legend-item"><span class="dot" style="background: #38bdf8;"></span> N: Normal</span>
+                            <span class="legend-item"><span class="dot" style="background: #ffea00;"></span> Fr: Rozamiento</span>
+                            <span class="legend-item"><span class="dot" style="background: #00ff66;"></span> P∥: Paralela</span>
+                            <span class="legend-item"><span class="dot" style="background: #a78bfa;"></span> P⊥: Perpendicular</span>
+                        </div>
+                    </div>
+
+                    <!-- Resultados Numéricos -->
+                    <div class="results-grid">
+                        <div class="result-item card">
+                            <span class="res-label">Normal (N)</span>
+                            <span class="res-value" id="res-plano-n">0.00</span>
+                            <span class="res-unit">N</span>
+                        </div>
+                        <div class="result-item card">
+                            <span class="res-label">P. Paralela (P∥)</span>
+                            <span class="res-value" id="res-plano-ppar">0.00</span>
+                            <span class="res-unit">N</span>
+                        </div>
+                        <div class="result-item card">
+                            <span class="res-label">P. Perpend. (P⊥)</span>
+                            <span class="res-value" id="res-plano-pper">0.00</span>
+                            <span class="res-unit">N</span>
+                        </div>
+                        <div class="result-item card highlight-amber">
+                            <span class="res-label">Roz. Máximo (Fr_max)</span>
+                            <span class="res-value" id="res-plano-frmax">0.00</span>
+                            <span class="res-unit">N</span>
+                        </div>
+                        <div class="result-item card highlight-amber">
+                            <span class="res-label">Roz. Actuante (Fr)</span>
+                            <span class="res-value" id="res-plano-fr">0.00</span>
+                            <span class="res-unit">N</span>
+                        </div>
+                        <div class="result-item card">
+                            <span class="res-label">Fuerza Neta (Fnet)</span>
+                            <span class="res-value" id="res-plano-fnet">0.00</span>
+                            <span class="res-unit">N</span>
+                        </div>
+                        <div class="result-item card">
+                            <span class="res-label">Aceleración (a)</span>
+                            <span class="res-value" id="res-plano-a">0.00</span>
+                            <span class="res-unit">m/s²</span>
+                        </div>
+                        <div class="result-item card">
+                            <span class="res-label">Ángulo Crítico</span>
+                            <span class="res-value" id="res-plano-tcrit">0.00</span>
+                            <span class="res-unit">°</span>
+                        </div>
+                    </div>
+
+                    <!-- Ecuaciones Resueltas e Interpretación -->
+                    <div class="projectile-info-row">
+                        <div class="card">
+                            <h3>Ecuaciones Resueltas</h3>
+                            <div id="plano-equations" class="math-steps">
+                                <!-- JS Injected -->
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>Lectura Física</h3>
+                            <p id="plano-interpretation" class="interpretation-text">Cargando...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Datos -->
+            <div class="table-container card">
+                <h3>Historial de Resultados</h3>
+                <div class="table-scroll">
+                    <table id="plano-table">
+                        <thead>
+                            <tr>
+                                <th>P (N)</th>
+                                <th>θ (°)</th>
+                                <th>μ</th>
+                                <th>g (m/s²)</th>
+                                <th>m (kg)</th>
+                                <th>N (N)</th>
+                                <th>P∥ (N)</th>
+                                <th>P⊥ (N)</th>
+                                <th>Fr_max (N)</th>
+                                <th>Fr (N)</th>
+                                <th>Fnet (N)</th>
+                                <th>a (m/s²)</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="plano-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Acerca de -->
+        <section id="acerca" class="app-section hidden">
+            <div class="card about-card">
+                <div class="about-content">
+                    <h2>Acerca de esta aplicación</h2>
+                    <p>Estos simuladores forman parte de una reconstrucción moderna de herramientas educativas desarrolladas originalmente en Excel en 2005 por el Dr. Eduardo R. Henquín. La versión 2026 transforma aquella lógica de exploración numérica en una experiencia web interactiva, visual y adaptable a dispositivos actuales.</p>
+                    <p>Este módulo de Dinámica está orientado a comprender fuerzas, equilibrio, rozamiento y leyes de Newton mediante simulaciones manipulables en tiempo real.</p>
+                    
+                    <div class="credits-box">
+                        <p><strong>Autor:</strong> Dr. Eduardo R. Henquín</p>
+                        <p><strong>Versión original:</strong> Excel, 2005</p>
+                        <p><strong>Versión web:</strong> 2026</p>
+                        <p><strong>Contacto y enlaces:</strong> <a href="https://ehenquin.github.io/LinkTreePro/" target="_blank">LinkTree Profesional</a></p>
+                    </div>
+                </div>
+                <div class="logo-placeholder">
+                    <span>DINÁMICA 2026</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: RESORTE VERTICAL -->
+        <section id="resorte-vertical" class="app-section hidden">
+            <div class="section-header">
+                <h2>🌀 Simulador de Resorte Vertical</h2>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="resetResorte()">Reiniciar valores</button>
+                    <button class="btn btn-primary" onclick="exportResorteCSV()">Exportar CSV</button>
+                </div>
+            </div>
+
+            <div class="simulator-layout">
+                <aside class="controls-panel card">
+                    <h3>Variables del Sistema</h3>
+
+                    <div class="control-group">
+                        <div class="label-row"><label for="resorte-p">Peso (P)</label><span class="unit">N</span></div>
+                        <div class="input-row enhanced-input-row">
+                            <div class="stepper-controls">
+                                <button type="button" class="step-btn step-up" data-target="resorte-p">▲</button>
+                                <button type="button" class="step-btn step-down" data-target="resorte-p">▼</button>
+                            </div>
+                            <input type="range" id="resorte-p-slider" min="10" max="1000" step="10" value="100">
+                            <input type="number" id="resorte-p-num" value="100" step="10">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-row"><label for="resorte-k">Constante elástica (k)</label><span class="unit">N/m</span></div>
+                        <div class="input-row enhanced-input-row">
+                            <div class="stepper-controls">
+                                <button type="button" class="step-btn step-up" data-target="resorte-k">▲</button>
+                                <button type="button" class="step-btn step-down" data-target="resorte-k">▼</button>
+                            </div>
+                            <input type="range" id="resorte-k-slider" min="10" max="2000" step="10" value="200">
+                            <input type="number" id="resorte-k-num" value="200" step="10">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-row"><label for="resorte-a">Amplitud (A)</label><span class="unit">m</span></div>
+                        <div class="input-row enhanced-input-row">
+                            <div class="stepper-controls">
+                                <button type="button" class="step-btn step-up" data-target="resorte-a">▲</button>
+                                <button type="button" class="step-btn step-down" data-target="resorte-a">▼</button>
+                            </div>
+                            <input type="range" id="resorte-a-slider" min="0.01" max="1.00" step="0.01" value="0.20">
+                            <input type="number" id="resorte-a-num" value="0.20" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-row"><label for="resorte-g-select">Gravedad (g)</label><span class="unit">m/s²</span></div>
+                        <select id="resorte-g-select" class="speed-selector" style="width: 100%;">
+                            <option value="9.81" selected>Tierra (9.81)</option>
+                            <option value="1.62">Luna (1.62)</option>
+                            <option value="3.71">Marte (3.71)</option>
+                            <option value="custom">Personalizada</option>
+                        </select>
+                        <input type="number" id="resorte-g-num" value="9.81" step="0.01" style="display: none; width: 100%; margin-top: 0.5rem;">
+                    </div>
+
+                    <div class="control-group" style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                        <div class="label-row"><label>Tiempo (t)</label><span class="unit" id="resorte-t-val">0.00 s</span></div>
+                        <input type="range" id="resorte-t-slider" min="0" max="10" step="0.01" value="0" style="width: 100%;">
+                        <div class="playback-controls" style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                            <button id="resorte-btn-play" class="btn btn-primary" style="flex-grow: 1;">Reproducir ▶</button>
+                            <button id="resorte-btn-reset-t" class="btn btn-secondary">Reset t</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="visualization-area">
+                    <div class="card canvas-container" style="padding: 1rem;">
+                        <svg id="resorte-svg" viewBox="0 0 600 320" style="height: 320px; width: 100%; display: block;" preserveAspectRatio="xMidYMid meet">
+                            <!-- Dinámico -->
+                        </svg>
+                        <div class="watermark">Dr. Eduardo R. Henquín</div>
+                    </div>
+
+                    <div class="card graph-card" style="margin-top: 1rem; padding: 1rem;">
+                        <h3 style="margin-bottom: 0.5rem; font-size: 1rem;">📈 Oscilación y(t) vs Tiempo</h3>
+                        <div class="graph-container" style="height: 160px; background: rgba(15, 23, 42, 0.5); border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden;">
+                            <svg id="resorte-graph-svg" width="100%" height="100%" viewBox="0 0 600 160" preserveAspectRatio="none">
+                                <!-- Dinámico -->
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="results-grid">
+                        <div class="result-item card"><div class="res-label">Masa</div><div class="res-value" id="resorte-res-m">0.00</div><div class="res-unit">kg</div></div>
+                        <div class="result-item card"><div class="res-label">Equilibrio</div><div class="res-value" id="resorte-res-yeq">0.00</div><div class="res-unit">m</div></div>
+                        <div class="result-item card highlight-blue"><div class="res-label">Posición y(t)</div><div class="res-value" id="resorte-res-yt">0.00</div><div class="res-unit">m</div></div>
+                        <div class="result-item card"><div class="res-label">Velocidad v(t)</div><div class="res-value" id="resorte-res-vt">0.00</div><div class="res-unit">m/s</div></div>
+                        <div class="result-item card"><div class="res-label">Período (T)</div><div class="res-value" id="resorte-res-t">0.00</div><div class="res-unit">s</div></div>
+                        <div class="result-item card"><div class="res-label">Frecuencia (f)</div><div class="res-value" id="resorte-res-f">0.00</div><div class="res-unit">Hz</div></div>
+                        <div class="result-item card highlight-amber"><div class="res-label">Energía (E)</div><div class="res-value" id="resorte-res-et">0.00</div><div class="res-unit">J</div></div>
+                        <div class="result-item card"><div class="res-label">Elasticidad (k)</div><div class="res-value" id="resorte-res-k">0.00</div><div class="res-unit">N/m</div></div>
+                    </div>
+
+                    <div class="info-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                        <div class="card">
+                            <h3>Ecuaciones Resueltas</h3>
+                            <div id="resorte-math" class="math-steps"></div>
+                        </div>
+                        <div class="card highlight-primary">
+                            <h3>Lectura Física</h3>
+                            <div id="resorte-interpretation" class="interpretation-text"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PÉNDULO SIMPLE -->
+        <section id="pendulo-simple" class="app-section hidden">
+            <div class="section-header">
+                <h2>⏳ Simulador de Péndulo Simple</h2>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="resetPendulo()">Reiniciar valores</button>
+                    <button class="btn btn-primary" onclick="exportPenduloCSV()">Exportar CSV</button>
+                </div>
+            </div>
+
+            <div class="simulator-layout">
+                <aside class="controls-panel card">
+                    <h3>Variables del Sistema</h3>
+
+                    <div class="control-group">
+                        <div class="label-row"><label for="pendulo-p">Peso (P)</label><span class="unit">N</span></div>
+                        <div class="input-row enhanced-input-row">
+                            <div class="stepper-controls">
+                                <button type="button" class="step-btn step-up" data-target="pendulo-p">▲</button>
+                                <button type="button" class="step-btn step-down" data-target="pendulo-p">▼</button>
+                            </div>
+                            <input type="range" id="pendulo-p-slider" min="10" max="1000" step="10" value="100">
+                            <input type="number" id="pendulo-p-num" value="100" step="10">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-row"><label for="pendulo-l">Longitud (L)</label><span class="unit">m</span></div>
+                        <div class="input-row enhanced-input-row">
+                            <div class="stepper-controls">
+                                <button type="button" class="step-btn step-up" data-target="pendulo-l">▲</button>
+                                <button type="button" class="step-btn step-down" data-target="pendulo-l">▼</button>
+                            </div>
+                            <input type="range" id="pendulo-l-slider" min="0.2" max="10.0" step="0.1" value="2.0">
+                            <input type="number" id="pendulo-l-num" value="2.0" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-row"><label for="pendulo-theta0">Ángulo inicial (θ₀)</label><span class="unit">°</span></div>
+                        <div class="input-row enhanced-input-row">
+                            <div class="stepper-controls">
+                                <button type="button" class="step-btn step-up" data-target="pendulo-theta0">▲</button>
+                                <button type="button" class="step-btn step-down" data-target="pendulo-theta0">▼</button>
+                            </div>
+                            <input type="range" id="pendulo-theta0-slider" min="1" max="15" step="0.5" value="10">
+                            <input type="number" id="pendulo-theta0-num" value="10" step="0.5">
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; font-style: italic;">Modelo válido para pequeñas oscilaciones: sen(θ) ≈ θ</p>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-row"><label for="pendulo-g-select">Gravedad (g)</label><span class="unit">m/s²</span></div>
+                        <select id="pendulo-g-select" class="speed-selector" style="width: 100%;">
+                            <option value="9.81" selected>Tierra (9.81)</option>
+                            <option value="1.62">Luna (1.62)</option>
+                            <option value="3.71">Marte (3.71)</option>
+                            <option value="custom">Personalizada</option>
+                        </select>
+                        <input type="number" id="pendulo-g-num" value="9.81" step="0.01" style="display: none; width: 100%; margin-top: 0.5rem;">
+                    </div>
+
+                    <div class="control-group" style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                        <div class="label-row"><label>Tiempo (t)</label><span class="unit" id="pendulo-t-val">0.00 s</span></div>
+                        <input type="range" id="pendulo-t-slider" min="0" max="10" step="0.01" value="0" style="width: 100%;">
+                        <div class="playback-controls" style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                            <button id="pendulo-btn-play" class="btn btn-primary" style="flex-grow: 1;">Reproducir ▶</button>
+                            <button id="pendulo-btn-reset-t" class="btn btn-secondary">Reset t</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="visualization-area">
+                    <div class="card canvas-container" style="padding: 1rem;">
+                        <svg id="pendulo-svg" viewBox="0 0 600 320" style="height: 320px; width: 100%; display: block;" preserveAspectRatio="xMidYMid meet">
+                            <!-- Dinámico -->
+                        </svg>
+                        <div class="watermark">Dr. Eduardo R. Henquín</div>
+                    </div>
+
+                    <div class="card graph-card" style="margin-top: 1rem; padding: 1rem;">
+                        <h3 style="margin-bottom: 0.5rem; font-size: 1rem;">📈 Ángulo θ(t) vs Tiempo</h3>
+                        <div class="graph-container" style="height: 160px; background: rgba(15, 23, 42, 0.5); border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden;">
+                            <svg id="pendulo-graph-svg" width="100%" height="100%" viewBox="0 0 600 160" preserveAspectRatio="none">
+                                <!-- Dinámico -->
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="results-grid">
+                        <div class="result-item card"><div class="res-label">Masa</div><div class="res-value" id="pendulo-res-m">0.00</div><div class="res-unit">kg</div></div>
+                        <div class="result-item card highlight-blue"><div class="res-label">Ángulo θ(t)</div><div class="res-value" id="pendulo-res-theta">0.00</div><div class="res-unit">°</div></div>
+                        <div class="result-item card"><div class="res-label">Vel. Angular Ω</div><div class="res-value" id="pendulo-res-omega-inst">0.00</div><div class="res-unit">rad/s</div></div>
+                        <div class="result-item card"><div class="res-label">Vel. Tang. v(t)</div><div class="res-value" id="pendulo-res-vt">0.00</div><div class="res-unit">m/s</div></div>
+                        <div class="result-item card"><div class="res-label">Acel. Ang. α</div><div class="res-value" id="pendulo-res-alpha">0.00</div><div class="res-unit">rad/s²</div></div>
+                        <div class="result-item card"><div class="res-label">Período (T)</div><div class="res-value" id="pendulo-res-t">0.00</div><div class="res-unit">s</div></div>
+                        <div class="result-item card"><div class="res-label">Frecuencia (f)</div><div class="res-value" id="pendulo-res-f">0.00</div><div class="res-unit">Hz</div></div>
+                        <div class="result-item card"><div class="res-label">Freq. Ang. ω</div><div class="res-value" id="pendulo-res-omega-base">0.00</div><div class="res-unit">rad/s</div></div>
+                        <div class="result-item card"><div class="res-label">En. Potenc. U</div><div class="res-value" id="pendulo-res-u">0.00</div><div class="res-unit">J</div></div>
+                        <div class="result-item card"><div class="res-label">En. Cinétic. K</div><div class="res-value" id="pendulo-res-k">0.00</div><div class="res-unit">J</div></div>
+                        <div class="result-item card highlight-amber"><div class="res-label">Energía Total E</div><div class="res-value" id="pendulo-res-et">0.00</div><div class="res-unit">J</div></div>
+                        <div class="result-item card"><div class="res-label">Longitud (L)</div><div class="res-value" id="pendulo-res-l">0.00</div><div class="res-unit">m</div></div>
+                        <div class="result-item card"><div class="res-label">θ₀ Inicial</div><div class="res-value" id="pendulo-res-theta0">0.00</div><div class="res-unit">°</div></div>
+                    </div>
+
+                    <div class="info-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                        <div class="card">
+                            <h3>Ecuaciones Resueltas</h3>
+                            <div id="pendulo-math" class="math-steps"></div>
+                        </div>
+                        <div class="card highlight-primary">
+                            <h3>Lectura Física</h3>
+                            <div id="pendulo-interpretation" class="interpretation-text"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="poleas" class="app-section hidden">
+            <div class="card placeholder-card">
+                <h2>Sistemas de Poleas</h2>
+                <p>Este módulo estará disponible en la próxima actualización.</p>
+                <button class="btn btn-primary" onclick="location.hash='#inicio'">Volver al Inicio</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <p>Diseñado por <span class="footer-tag">Dr. Eduardo R. Henquín</span> | Basado en simuladores educativos originales (2005)</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://ehenquin.github.io/LinkTreePro/" target="_blank">ehenquin.github.io/LinkTreePro/</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
